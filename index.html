@@ -1,0 +1,2722 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Commercial Vehicle Group (CVG) | Engineered Cab, Seating &amp; Electrical Systems</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        :root {
+            --bg-page: #F5F8FC;
+            --bg-surface: #FFFFFF;
+            --bg-ice: #EAF1FA;
+            --bg-midnight: #06142A;
+            --bg-navy: #0B2447;
+            --bg-sapphire: #144272;
+
+            --blue-primary: #1D4ED8;
+            --blue-hover: #1E40AF;
+            --blue-electric: #0EA5E9;
+            --blue-sky: #38BDF8;
+            --blue-ice-text: #BAE6FD;
+
+            --text-primary: #0F172A;
+            --text-secondary: #475569;
+            --text-on-dark: #F8FAFC;
+            --text-muted-dark: #CBD5E1;
+
+            --border-light: #DCE4EE;
+            --font-serif: 'Newsreader', Georgia, serif;
+            --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+            --base-size: 15.5px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+            --shadow-blue: 0 14px 38px rgba(11, 36, 71, 0.12);
+            --shadow-glow: 0 12px 32px rgba(29, 78, 216, 0.28);
+            --focus-ring: 2px solid #38BDF8;
+        }
+
+        body.high-contrast {
+            --bg-page: #FFFFFF;
+            --bg-ice: #EFF6FF;
+            --text-primary: #000000;
+            --text-secondary: #0F172A;
+            --border-light: #1E293B;
+            --blue-primary: #1E3A8A;
+        }
+
+        body.text-lg {
+            --base-size: 17.5px;
+        }
+
+        body.text-xl {
+            --base-size: 19.5px;
+        }
+
+        body.calm-motion *,
+        body.calm-motion *::before,
+        body.calm-motion *::after {
+            animation: none !important;
+            transition: none !important;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: var(--base-size);
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-sans);
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            line-height: 1.6;
+            letter-spacing: -0.005em;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background: #1D4ED8;
+            color: #fff;
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: var(--focus-ring);
+            outline-offset: 2px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Scroll progress bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, #1D4ED8, #38BDF8);
+            z-index: 999;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+        }
+
+        /* ANIMATIONS */
+        @keyframes kenBurns {
+            0% {
+                transform: scale(1) translate3d(0, 0, 0);
+            }
+
+            100% {
+                transform: scale(1.09) translate3d(-1.2%, -0.8%, 0);
+            }
+        }
+
+        @keyframes marqueeScroll {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        @keyframes orbFloat {
+
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+            }
+
+            50% {
+                transform: translateY(-14px) scale(1.05);
+            }
+        }
+
+        @keyframes pulseBlue {
+
+            0%,
+            100% {
+                opacity: 1;
+                box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7);
+            }
+
+            50% {
+                opacity: 0.85;
+                box-shadow: 0 0 0 7px rgba(56, 189, 248, 0);
+            }
+        }
+
+        @keyframes scanLine {
+            0% {
+                transform: translateY(-100%);
+            }
+
+            100% {
+                transform: translateY(420%);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        @keyframes floatCard {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-7px);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 {
+            transition-delay: 0.08s;
+        }
+
+        .delay-2 {
+            transition-delay: 0.16s;
+        }
+
+        .delay-3 {
+            transition-delay: 0.24s;
+        }
+
+        .delay-4 {
+            transition-delay: 0.32s;
+        }
+
+        .blue-tone-img {
+            filter: saturate(1.12) contrast(1.06);
+        }
+
+        .blue-tint-wrap {
+            position: relative;
+        }
+
+        .blue-tint-wrap::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(160deg, rgba(29, 78, 216, 0.22) 0%, rgba(5, 19, 41, 0.38) 100%);
+            mix-blend-mode: multiply;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Image loading skeleton (visible until the photo loads) */
+        .img-skeleton {
+            background: linear-gradient(110deg, #061836 8%, #144272 18%, #061836 33%);
+            background-size: 200% 100%;
+            animation: shimmer 2.2s linear infinite;
+        }
+
+        /* 1. UTILITY BAR */
+        .utility-bar {
+            background-color: #030C1B;
+            color: var(--text-on-dark);
+            font-size: 0.78rem;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(96, 165, 250, 0.2);
+        }
+
+        .utility-inner {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .utility-left {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .ticker-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(29, 78, 216, 0.24);
+            border: 1px solid rgba(96, 165, 250, 0.45);
+            padding: 3px 11px;
+            border-radius: 999px;
+            font-weight: 600;
+            color: var(--blue-ice-text);
+        }
+
+        .ticker-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--blue-sky);
+            animation: pulseBlue 2.4s infinite;
+        }
+
+        .phone-direct {
+            color: #E2E8F0;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .phone-direct:hover {
+            color: var(--blue-sky);
+            text-decoration: underline;
+        }
+
+        .comfort-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .comfort-label {
+            color: var(--text-muted-dark);
+            font-weight: 500;
+            margin-right: 4px;
+        }
+
+        .comfort-btn {
+            background: rgba(255, 255, 255, 0.08);
+            color: #E2E8F0;
+            border: 1px solid rgba(147, 197, 253, 0.3);
+            border-radius: 5px;
+            padding: 3px 9px;
+            min-height: 28px;
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .comfort-btn:hover {
+            background: rgba(59, 130, 246, 0.3);
+        }
+
+        .comfort-btn.active {
+            background: var(--blue-sky);
+            color: #051329;
+            border-color: var(--blue-sky);
+        }
+
+        /* 2. HEADER */
+        .main-header {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(16px) saturate(1.4);
+            -webkit-backdrop-filter: blur(16px) saturate(1.4);
+            border-bottom: 1px solid var(--border-light);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 14px rgba(6, 20, 42, 0.05);
+            transition: box-shadow 0.3s ease, background 0.3s ease;
+        }
+
+        .main-header.scrolled {
+            box-shadow: 0 10px 30px rgba(6, 20, 42, 0.12);
+            background: rgba(255, 255, 255, 0.97);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0px 0;
+            gap: 16px;
+        }
+
+        /* .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        } */
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .logo-img {
+            width: 160px;
+            height: 65px;
+            object-fit: contain;
+            object-position: left center;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .brand-logo:hover .logo-img {
+            transform: scale(1.04);
+        }
+
+        .logo-mark {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, #0B2447 0%, #1D4ED8 100%);
+            color: #FFFFFF;
+            border-radius: 8px;
+            display: grid;
+            place-items: center;
+            font-family: var(--font-serif);
+            font-weight: 600;
+            font-size: 1.05rem;
+            border-bottom: 3px solid var(--blue-sky);
+            box-shadow: 0 5px 14px rgba(29, 78, 216, 0.28);
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+
+        .brand-logo:hover .logo-mark {
+            transform: rotate(-4deg) scale(1.06);
+        }
+
+        .logo-text strong {
+            display: block;
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--bg-midnight);
+            line-height: 1.15;
+        }
+
+        .logo-text span {
+            display: block;
+            font-size: 0.68rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            color: var(--blue-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            position: relative;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.87rem;
+            padding: 8px 13px;
+            border-radius: 6px;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 13px;
+            right: 13px;
+            bottom: 3px;
+            height: 2px;
+            background: var(--blue-electric);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: var(--bg-ice);
+            color: var(--blue-primary);
+        }
+
+        .nav-links a:hover::after {
+            transform: scaleX(1);
+        }
+
+        .btn {
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: var(--font-sans);
+            font-weight: 600;
+            font-size: 0.87rem;
+            padding: 10px 20px;
+            min-height: 42px;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1.5px solid transparent;
+            transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%);
+            color: #FFFFFF;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .btn-primary::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -80%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.6s ease;
+        }
+
+        .btn-primary:hover::after {
+            left: 130%;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #1E40AF 0%, #1D4ED8 100%);
+            box-shadow: 0 16px 38px rgba(29, 78, 216, 0.4);
+        }
+
+        .btn-outline-light {
+            background: rgba(255, 255, 255, 0.1);
+            color: #FFFFFF;
+            border-color: rgba(186, 230, 253, 0.65);
+            backdrop-filter: blur(8px);
+        }
+
+        .btn-outline-light:hover {
+            background: #FFFFFF;
+            color: var(--bg-midnight);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: var(--bg-ice);
+            border: 1.5px solid var(--bg-navy);
+            color: var(--bg-navy);
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 7px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* 3. HERO */
+        .hero-wrapper {
+            position: relative;
+            background: #06101E;
+            color: #FFFFFF;
+            overflow: hidden;
+        }
+
+        .hero-main {
+            position: relative;
+            padding: 56px 0 50px;
+            min-height: 520px;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            filter: saturate(1.15) contrast(1.08);
+            transition: opacity 0.55s ease;
+            animation: kenBurns 22s ease-in-out infinite alternate;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background:
+                radial-gradient(900px 420px at 85% 10%, rgba(14, 165, 233, 0.22), transparent 60%),
+                linear-gradient(105deg, rgba(5, 16, 34, 0.95) 0%, rgba(9, 28, 56, 0.84) 52%, rgba(9, 28, 56, 0.62) 100%);
+        }
+
+        /* subtle blueprint grid on hero */
+        .hero-overlay::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            opacity: 0.35;
+            background-image:
+                linear-gradient(rgba(125, 211, 252, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(125, 211, 252, 0.06) 1px, transparent 1px);
+            background-size: 54px 54px;
+            -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%, #000 100%);
+            mask-image: linear-gradient(90deg, transparent 0%, #000 45%, #000 100%);
+        }
+
+        .hero-orb {
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.26) 0%, rgba(29, 78, 216, 0) 70%);
+            top: -90px;
+            right: 6%;
+            z-index: 1;
+            pointer-events: none;
+            animation: orbFloat 8s ease-in-out infinite;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.04fr 0.96fr;
+            gap: 42px;
+            align-items: center;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.11em;
+            color: #38BDF8;
+            margin-bottom: 10px;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 24px;
+            height: 2px;
+            background: var(--blue-electric);
+        }
+
+        .hero h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(1.95rem, 3vw, 2.65rem);
+            font-weight: 600;
+            line-height: 1.14;
+            letter-spacing: -0.015em;
+            margin: 0 0 14px;
+            color: #FFFFFF;
+            text-shadow: 0 3px 18px rgba(0, 0, 0, 0.45);
+            transition: opacity 0.3s ease;
+        }
+
+        .hero-lead {
+            font-size: 0.96rem;
+            color: #E0F2FE;
+            margin: 0 0 24px;
+            max-width: 54ch;
+            line-height: 1.68;
+            transition: opacity 0.3s ease;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 26px;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            padding-top: 0;
+            border-top: none;
+        }
+
+        .hero-stat {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(147, 197, 253, 0.2);
+            border-radius: 12px;
+            padding: 12px 14px;
+            backdrop-filter: blur(8px);
+            transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+        }
+
+        .hero-stat:hover {
+            transform: translateY(-4px);
+            background: rgba(56, 189, 248, 0.12);
+            border-color: rgba(56, 189, 248, 0.55);
+        }
+
+        .hero-stat strong {
+            display: block;
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #7DD3FC;
+            line-height: 1.1;
+        }
+
+        .hero-stat span {
+            font-size: 0.74rem;
+            color: #CBD5E1;
+            font-weight: 500;
+        }
+
+        /* Rendering stage */
+        .render-stage {
+            background: rgba(5, 19, 41, 0.82);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(56, 189, 248, 0.38);
+            border-top: 3px solid var(--blue-electric);
+            border-radius: var(--radius-lg);
+            padding: 14px;
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.03) inset, 0 0 60px rgba(14, 165, 233, 0.12);
+            transform-style: preserve-3d;
+            transition: transform 0.35s ease;
+        }
+
+        .render-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .render-title-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .render-status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--blue-electric);
+            animation: pulseBlue 2s infinite;
+        }
+
+        .render-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #BAE6FD;
+        }
+
+        .mode-switch {
+            display: inline-flex;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(147, 197, 253, 0.3);
+            border-radius: 7px;
+            padding: 2px;
+            gap: 2px;
+        }
+
+        .mode-btn {
+            background: transparent;
+            color: #CBD5E1;
+            border: none;
+            border-radius: 5px;
+            padding: 4px 10px;
+            font-family: var(--font-sans);
+            font-size: 0.71rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .mode-btn.active {
+            background: var(--blue-electric);
+            color: #051329;
+        }
+
+        .render-viewport {
+            position: relative;
+            height: 310px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #061836;
+            border: 1px solid rgba(96, 165, 250, 0.3);
+        }
+
+        .render-viewport img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease, filter 0.4s ease, opacity 0.25s ease;
+        }
+
+        .render-stage:hover .render-viewport img {
+            transform: scale(1.05);
+        }
+
+        .render-viewport.cad-mode img {
+            filter: grayscale(100%) brightness(0.72) contrast(1.35) sepia(100%) hue-rotate(182deg) saturate(3.2);
+        }
+
+        .cad-grid-overlay {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            pointer-events: none;
+            background-image: linear-gradient(rgba(56, 189, 248, 0.25) 1px, transparent 1px), linear-gradient(90deg, rgba(56, 189, 248, 0.25) 1px, transparent 1px);
+            background-size: 26px 26px;
+            transition: opacity 0.35s ease;
+            z-index: 2;
+        }
+
+        .render-viewport.cad-mode .cad-grid-overlay {
+            opacity: 1;
+        }
+
+        .cad-scanline {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: linear-gradient(180deg, rgba(56, 189, 248, 0) 0%, rgba(56, 189, 248, 0.26) 50%, rgba(56, 189, 248, 0) 100%);
+            animation: scanLine 4.5s linear infinite;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .render-viewport.cad-mode .cad-scanline {
+            opacity: 1;
+        }
+
+        .render-vignette {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(5, 19, 41, 0.12) 0%, rgba(5, 19, 41, 0.9) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .callout-row {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            right: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            z-index: 3;
+        }
+
+        .callout-chip {
+            background: rgba(5, 19, 41, 0.85);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(56, 189, 248, 0.55);
+            color: #E0F2FE;
+            font-size: 0.69rem;
+            font-weight: 600;
+            padding: 4px 9px;
+            border-radius: 6px;
+            animation: floatCard 5s ease-in-out infinite;
+        }
+
+        .callout-chip:nth-child(2) {
+            animation-delay: 0.6s;
+        }
+
+        .callout-chip:nth-child(3) {
+            animation-delay: 1.2s;
+        }
+
+        .render-caption-bar {
+            position: absolute;
+            bottom: 12px;
+            left: 14px;
+            right: 14px;
+            z-index: 3;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 12px;
+        }
+
+        .render-caption-bar strong {
+            display: block;
+            font-family: var(--font-serif);
+            font-size: 1.08rem;
+            font-weight: 600;
+            color: #FFFFFF;
+            line-height: 1.2;
+        }
+
+        .render-caption-bar span {
+            font-size: 0.74rem;
+            color: #BAE6FD;
+        }
+
+        .render-spec-badge {
+            background: rgba(14, 165, 233, 0.92);
+            color: #041326;
+            font-size: 0.69rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .render-spec-badge:empty {
+            display: none;
+        }
+
+        /* Carbon slider dock */
+        .carbon-slider-dock {
+            position: relative;
+            z-index: 4;
+            background-color: #0B121C;
+            background-image: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.025) 0px, rgba(255, 255, 255, 0.025) 2px, transparent 2px, transparent 7px);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 20px 0 24px;
+        }
+
+        .slider-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 18px;
+        }
+
+        .slider-tab {
+            background: transparent;
+            border: none;
+            padding: 0;
+            text-align: left;
+            cursor: pointer;
+            font-family: var(--font-sans);
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .slider-track {
+            width: 100%;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.16);
+            margin-bottom: 14px;
+            position: relative;
+            overflow: visible;
+        }
+
+        .slider-progress {
+            height: 3px;
+            width: 0%;
+            background: #1DA1FF;
+            box-shadow: 0 0 12px rgba(29, 161, 255, 0.95), 0 0 4px rgba(56, 189, 248, 1);
+            position: relative;
+            top: -0.5px;
+            border-radius: 2px;
+        }
+
+        .slider-tab:hover .slider-track {
+            background: rgba(255, 255, 255, 0.34);
+        }
+
+        .slider-num {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: #64748B;
+            margin-bottom: 5px;
+            transition: color 0.25s ease;
+        }
+
+        .slider-title {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            line-height: 1.35;
+            color: #64748B;
+            transition: color 0.25s ease;
+        }
+
+        .slider-tab:hover .slider-title {
+            color: #CBD5E1;
+        }
+
+        .slider-tab.active .slider-num {
+            color: #1DA1FF;
+        }
+
+        .slider-tab.active .slider-title {
+            color: #FFFFFF;
+            font-weight: 700;
+        }
+
+        /* 4. MARQUEE */
+        .marquee-band {
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-light);
+            padding: 16px 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .marquee-band::before,
+        .marquee-band::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 90px;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .marquee-band::before {
+            left: 0;
+            background: linear-gradient(90deg, #fff, transparent);
+        }
+
+        .marquee-band::after {
+            right: 0;
+            background: linear-gradient(-90deg, #fff, transparent);
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            gap: 20px;
+            animation: marqueeScroll 32s linear infinite;
+        }
+
+        .marquee-band:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        .brand-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-ice);
+            border: 1px solid #BFDBFE;
+            padding: 7px 16px;
+            border-radius: 999px;
+            font-family: var(--font-serif);
+            font-weight: 600;
+            font-size: 0.92rem;
+            color: var(--bg-navy);
+            white-space: nowrap;
+            transition: background 0.25s ease, transform 0.25s ease;
+        }
+
+        .brand-pill:hover {
+            background: #DBEAFE;
+            transform: translateY(-2px);
+        }
+
+        .brand-pill span {
+            color: var(--blue-primary);
+            font-family: var(--font-sans);
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* 5. DIVISIONS */
+        .section {
+            padding: 72px 0;
+            position: relative;
+        }
+
+        .section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 280px;
+            pointer-events: none;
+            background: radial-gradient(600px 220px at 15% 0%, rgba(29, 78, 216, 0.07), transparent 70%);
+        }
+
+        .section-header {
+            max-width: 680px;
+            margin-bottom: 34px;
+            position: relative;
+        }
+
+        .section-header .eyebrow {
+            color: var(--blue-primary);
+        }
+
+        .section-header .eyebrow::before {
+            background: var(--blue-primary);
+        }
+
+        .section-header h2 {
+            font-family: var(--font-serif);
+            font-size: clamp(1.65rem, 2.4vw, 2.15rem);
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: var(--bg-midnight);
+            margin: 0 0 10px;
+            line-height: 1.2;
+        }
+
+        .section-header h2::after {
+            content: "";
+            display: block;
+            width: 56px;
+            height: 4px;
+            margin-top: 12px;
+            border-radius: 4px;
+            background: linear-gradient(90deg, #1D4ED8, #38BDF8);
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .division-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 22px;
+            position: relative;
+        }
+
+        .tab-btn {
+            text-align: left;
+            background: var(--bg-surface);
+            border: 1.5px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 16px 18px;
+            cursor: pointer;
+            font-family: var(--font-sans);
+            transition: all 0.25s ease;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--blue-primary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-blue);
+        }
+
+        .tab-btn[aria-selected="true"] {
+            background: linear-gradient(135deg, var(--bg-navy) 0%, var(--bg-sapphire) 100%);
+            color: #FFFFFF;
+            border-color: var(--blue-primary);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .tab-num {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--blue-primary);
+            margin-bottom: 3px;
+        }
+
+        .tab-btn[aria-selected="true"] .tab-num {
+            color: #7DD3FC;
+        }
+
+        .tab-title {
+            display: block;
+            font-family: var(--font-serif);
+            font-size: 1.12rem;
+            font-weight: 600;
+        }
+
+        .division-panel {
+            background: var(--bg-surface);
+            border: 1.5px solid #BFDBFE;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(11, 36, 71, 0.14);
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            align-items: stretch;
+            transition: opacity 0.3s ease;
+        }
+
+        .panel-content {
+            padding: 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .panel-content h3 {
+            font-family: var(--font-serif);
+            font-size: 1.55rem;
+            font-weight: 600;
+            color: var(--bg-midnight);
+            margin: 0 0 10px;
+        }
+
+        .panel-content p {
+            color: var(--text-secondary);
+            margin: 0 0 18px;
+            font-size: 0.92rem;
+        }
+
+        .feature-checklist {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 18px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 16px;
+        }
+
+        .feature-checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+
+        .check-icon {
+            flex-shrink: 0;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1D4ED8, #38BDF8);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-size: 0.65rem;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .meter-box {
+            background: var(--bg-ice);
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            border: 1px solid #BFDBFE;
+        }
+
+        .meter-row {
+            margin-bottom: 8px;
+        }
+
+        .meter-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .meter-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--bg-navy);
+            margin-bottom: 4px;
+        }
+
+        .meter-track {
+            height: 8px;
+            background: #DBEAFE;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .meter-fill {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, #1D4ED8 0%, #38BDF8 100%);
+            border-radius: 999px;
+            transition: width 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+        }
+
+        .panel-photo {
+            position: relative;
+            min-height: 380px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #051329 0%, #144272 100%);
+        }
+
+        .panel-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .division-panel:hover .panel-photo img {
+            transform: scale(1.06);
+        }
+
+        .photo-badge {
+            position: absolute;
+            bottom: 16px;
+            left: 16px;
+            right: 16px;
+            z-index: 2;
+            background: rgba(5, 19, 41, 0.88);
+            backdrop-filter: blur(10px);
+            color: #FFFFFF;
+            padding: 12px 16px;
+            border-radius: 10px;
+            border-left: 3px solid var(--blue-sky);
+            font-size: 0.82rem;
+            font-weight: 500;
+        }
+
+        /* 6. MARKETS */
+        .markets-section {
+            background: linear-gradient(180deg, #EAF1FA 0%, #DDE9F8 100%);
+            padding: 72px 0;
+            border-top: 1px solid #BFDBFE;
+            border-bottom: 1px solid #BFDBFE;
+        }
+
+        .markets-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .market-card {
+            position: relative;
+            height: 380px;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            background: linear-gradient(135deg, #051329 0%, #144272 100%);
+            box-shadow: var(--shadow-blue);
+            display: flex;
+            align-items: flex-end;
+            border: 1px solid rgba(59, 130, 246, 0.28);
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+        }
+
+        .market-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 28px 55px rgba(11, 36, 71, 0.32);
+        }
+
+        .market-card img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .market-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .market-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(11, 37, 75, 0.05) 20%, rgba(5, 19, 41, 0.95) 95%);
+        }
+
+        .market-info {
+            position: relative;
+            z-index: 2;
+            padding: 22px;
+            color: #FFFFFF;
+            transition: transform 0.4s ease;
+        }
+
+        .market-card:hover .market-info {
+            transform: translateY(-6px);
+        }
+
+        .market-tag {
+            display: inline-block;
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #7DD3FC;
+            margin-bottom: 6px;
+            padding: 3px 9px;
+            border: 1px solid rgba(125, 211, 252, 0.5);
+            border-radius: 999px;
+            background: rgba(5, 19, 41, 0.5);
+        }
+
+        .market-info h3 {
+            font-family: var(--font-serif);
+            font-size: 1.22rem;
+            font-weight: 600;
+            margin: 4px 0 6px;
+            color: #FFFFFF;
+        }
+
+        .market-info p {
+            margin: 0;
+            font-size: 0.82rem;
+            color: #E0F2FE;
+            line-height: 1.5;
+        }
+
+        /* 7. TIMELINE */
+        .timeline-section {
+            background: radial-gradient(800px 400px at 90% 0%, rgba(14, 165, 233, 0.16), transparent 60%), linear-gradient(135deg, #051329 0%, #0B254B 100%);
+            color: #FFFFFF;
+            padding: 76px 0;
+        }
+
+        .timeline-layout {
+            display: grid;
+            grid-template-columns: 0.92fr 1.08fr;
+            gap: 44px;
+            align-items: center;
+        }
+
+        .heritage-photo-stack {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.5);
+            border: 1.5px solid rgba(125, 211, 252, 0.32);
+            background: var(--bg-navy);
+        }
+
+        .heritage-photo-stack img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            display: block;
+            transition: transform 1s ease;
+        }
+
+        .heritage-photo-stack:hover img {
+            transform: scale(1.05);
+        }
+
+        .heritage-caption {
+            position: relative;
+            z-index: 2;
+            background: rgba(3, 12, 27, 0.94);
+            padding: 14px 20px;
+            border-top: 2px solid var(--blue-sky);
+            font-size: 0.83rem;
+            color: #E0F2FE;
+        }
+
+        .timeline-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            position: relative;
+        }
+
+        .step-card {
+            background: rgba(20, 66, 114, 0.4);
+            border: 1px solid rgba(147, 197, 253, 0.22);
+            border-left: 4px solid var(--blue-sky);
+            border-radius: 12px;
+            padding: 17px 22px;
+            backdrop-filter: blur(6px);
+            transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .step-card:hover {
+            transform: translateX(7px);
+            background: rgba(29, 78, 216, 0.45);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .step-year {
+            font-family: var(--font-serif);
+            font-size: 1.18rem;
+            font-weight: 600;
+            color: #7DD3FC;
+            margin-bottom: 2px;
+        }
+
+        .step-card h3 {
+            margin: 0 0 4px;
+            font-size: 0.94rem;
+            font-weight: 600;
+            color: #FFFFFF;
+        }
+
+        .step-card p {
+            margin: 0;
+            font-size: 0.84rem;
+            color: #DBEAFE;
+        }
+
+        /* CORE VALUES */
+        .values-section {
+            position: relative;
+            padding: 76px 0;
+            overflow: hidden;
+            background: radial-gradient(700px 300px at 0% 0%, rgba(29, 78, 216, 0.09), transparent 70%), var(--bg-surface);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .values-section::before {
+            content: "“";
+            position: absolute;
+            top: -60px;
+            left: 2%;
+            font-family: var(--font-serif);
+            font-size: 22rem;
+            line-height: 1;
+            color: rgba(29, 78, 216, 0.06);
+            pointer-events: none;
+        }
+
+        .values-layout {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 48px;
+            align-items: center;
+            position: relative;
+        }
+
+        .values-intro .eyebrow {
+            color: var(--blue-primary);
+        }
+
+        .values-intro .eyebrow::before {
+            background: var(--blue-primary);
+        }
+
+        .values-intro h2 {
+            font-family: var(--font-serif);
+            font-size: clamp(2rem, 3.4vw, 2.9rem);
+            font-weight: 600;
+            line-height: 1.1;
+            letter-spacing: -0.015em;
+            margin: 0 0 18px;
+            background: linear-gradient(120deg, #06142A 0%, #1D4ED8 70%, #0EA5E9 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .values-intro p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.75;
+            margin: 0;
+            padding-left: 18px;
+            border-left: 3px solid var(--blue-sky);
+        }
+
+        .values-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .value-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            background: var(--bg-surface);
+            border: 1.5px solid #BFDBFE;
+            border-radius: var(--radius-md);
+            padding: 18px 20px;
+            box-shadow: var(--shadow-blue);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .value-card:hover {
+            transform: translateX(8px);
+            border-color: var(--blue-primary);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .value-icon {
+            flex-shrink: 0;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #0B2447 0%, #1D4ED8 100%);
+            color: #7DD3FC;
+            font-size: 1.1rem;
+            border-bottom: 3px solid var(--blue-sky);
+        }
+
+        .value-card h3 {
+            margin: 0 0 3px;
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--bg-midnight);
+        }
+
+        .value-card p {
+            margin: 0;
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 1024px) {
+            .values-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 8. CONTACT */
+        .contact-section {
+            background: var(--bg-page);
+            padding: 72px 0;
+        }
+
+        .contact-box {
+            background: var(--bg-surface);
+            border: 1.5px solid #BFDBFE;
+            border-radius: var(--radius-lg);
+            padding: 38px;
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 38px;
+            box-shadow: 0 24px 60px rgba(11, 36, 71, 0.12);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-box::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #1D4ED8, #38BDF8, #1D4ED8);
+        }
+
+        .contact-detail {
+            margin-top: 14px;
+            padding: 14px 16px;
+            background: var(--bg-ice);
+            border-left: 3px solid var(--blue-primary);
+            border-radius: 6px;
+            font-size: 0.86rem;
+            transition: transform 0.25s ease;
+        }
+
+        .contact-detail:hover {
+            transform: translateX(4px);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 0.82rem;
+            color: var(--bg-navy);
+        }
+
+        input,
+        select,
+        textarea {
+            font-family: var(--font-sans);
+            font-size: 0.88rem;
+            padding: 11px 12px;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 8px;
+            background: #FFFFFF;
+            color: var(--text-primary);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--blue-primary);
+            box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.12);
+        }
+
+        .form-status {
+            margin-top: 12px;
+            padding: 12px 15px;
+            border-radius: 7px;
+            background: #EFF6FF;
+            border: 1.5px solid #1D4ED8;
+            color: #1E3A8A;
+            font-size: 0.86rem;
+            font-weight: 600;
+            display: none;
+        }
+
+        /* 9. FOOTER */
+        footer {
+            background: #030C1B;
+            color: var(--text-muted-dark);
+            padding: 48px 0 26px;
+            border-top: 2px solid rgba(56, 189, 248, 0.2);
+            font-size: 0.84rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr 1fr;
+            gap: 28px;
+            padding-bottom: 28px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .footer-col h4 {
+            color: #FFFFFF;
+            font-family: var(--font-serif);
+            font-size: 1.02rem;
+            font-weight: 600;
+            margin: 0 0 10px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-col li {
+            margin-bottom: 7px;
+        }
+
+        .footer-col a {
+            color: var(--text-muted-dark);
+            text-decoration: none;
+            transition: color 0.2s ease, padding-left 0.2s ease;
+        }
+
+        .footer-col a:hover {
+            color: #7DD3FC;
+            padding-left: 4px;
+        }
+
+        .footer-bottom {
+            padding-top: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.78rem;
+        }
+
+        .back-top-btn {
+            background: rgba(29, 78, 216, 0.35);
+            color: #FFFFFF;
+            border: 1px solid rgba(125, 211, 252, 0.4);
+            padding: 7px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .back-top-btn:hover {
+            background: var(--blue-primary);
+            border-color: var(--blue-primary);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 1024px) {
+
+            .hero-grid,
+            .division-panel,
+            .timeline-layout,
+            .contact-box {
+                grid-template-columns: 1fr;
+            }
+
+            .slider-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .markets-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .nav-links,
+            .header-cta {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: inline-flex;
+            }
+
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #FFFFFF;
+                padding: 16px 24px;
+                border-bottom: 2px solid var(--blue-primary);
+                box-shadow: 0 12px 24px rgba(0, 0, 0, 0.14);
+            }
+        }
+
+        @media (max-width: 640px) {
+
+            .division-tabs,
+            .markets-grid,
+            .hero-stats,
+            .feature-checklist,
+            .form-grid,
+            .footer-grid,
+            .slider-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .panel-content,
+            .contact-box {
+                padding: 22px;
+            }
+
+            .market-card {
+                height: 320px;
+            }
+        }
+
+        .logo-img {
+            width: 160px;
+            height: 65px;
+            max-width: 35vw;
+            object-fit: contain;
+            object-position: left center;
+            display: block;
+        }
+
+        @media (max-width: 640px) {
+            .logo-img {
+                width: 135px;
+                height: 58px;
+                max-width: 42vw;
+            }
+        }
+    </style>
+</head>
+
+<body id="top">
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- 1. UTILITY BAR -->
+    <div class="utility-bar">
+        <div class="container utility-inner">
+            <div class="utility-left">
+                <span class="ticker-pill">
+                    <span class="ticker-dot" aria-hidden="true"></span>
+                    NASDAQ: CVGI &bull; New Albany, Ohio
+                </span>
+                <a href="tel:+16142895360" class="phone-direct">Direct Line: +1 (614) 289-5360</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. HEADER -->
+    <!-- 2. HEADER -->
+    <header class="main-header" id="mainHeader">
+        <div class="container header-inner">
+
+            <a href="#top" class="brand-logo">
+                <img src="logo.png" alt="Commercial Vehicle Group Logo" class="logo-img">
+            </a>
+
+            <nav aria-label="Primary Navigation">
+                <ul class="nav-links" id="navMenu">
+                    <li><a href="#divisions">About US</a></li>
+                    <li><a href="#industries">Products</a></li>
+                    <li><a href="#heritage">Brands</a></li>
+                    <li><a href="#values">Innovation</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                </ul>
+            </nav>
+
+            <a href="#contact" class="btn btn-primary header-cta">
+                Speak With an Advisor
+            </a>
+
+            <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu"
+                aria-controls="navMenu" aria-expanded="false" onclick="toggleMobileMenu()">
+                Menu
+            </button>
+
+        </div>
+    </header>
+    <main>
+        <!-- 3. HERO -->
+        <section class="hero-wrapper" onmouseenter="pauseSlider()" onmouseleave="resumeSlider()">
+            <div class="hero-main">
+                <div class="hero-bg">
+                    <img id="heroBgImg"
+                        src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80"
+                        alt="CVG High-Voltage Electrical Architecture" />
+                </div>
+                <div class="hero-overlay" aria-hidden="true"></div>
+                <div class="hero-orb" aria-hidden="true"></div>
+
+                <div class="container hero-content">
+                    <div class="hero-grid">
+                        <div>
+                            <span class="eyebrow" id="heroEyebrow">01 / Electrical Systems &bull; Global OEM
+                                Ready</span>
+                            <h1 id="heroHeadline">High- &amp; Low-Voltage Electrical Systems Built to Endure.</h1>
+                            <p class="hero-lead" id="heroLead">
+                                Complete high-voltage EV harnesses, sealed power distribution centers, and virtual
+                                wiring boards engineered for next-generation commercial, autonomous, and heavy-duty
+                                fleets.
+                            </p>
+                            <div class="hero-actions">
+                                <a href="#divisions" class="btn btn-primary">Explore Our Divisions &rarr;</a>
+                                <a href="#heritage" class="btn btn-outline-light">Our 90-Year Heritage</a>
+                            </div>
+                            <div class="hero-stats">
+                                <div class="hero-stat">
+                                    <strong><span class="count-up" data-target="90">90</span>+ Years</strong>
+                                    <span>Engineering Legacy (Est. 1935)</span>
+                                </div>
+                                <div class="hero-stat">
+                                    <strong><span class="count-up" data-target="5">5</span> Continents</strong>
+                                    <span>Global Manufacturing Reach</span>
+                                </div>
+                                <div class="hero-stat">
+                                    <strong><span class="count-up" data-target="6100">6100</span>+</strong>
+                                    <span>Dedicated Professionals</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <aside class="render-stage" id="heroRenderStage" aria-label="Hero Product Rendering Stage">
+                            <div class="render-topbar">
+                                <div class="render-title-group">
+                                    <span class="render-status-dot" aria-hidden="true"></span>
+                                </div>
+                                <div class="mode-switch" role="group" aria-label="Rendering View Mode">
+                                    <button type="button" class="mode-btn active" id="btnStudio"
+                                        onclick="setRenderMode('studio')">Studio View</button>
+                                    <button type="button" class="mode-btn" id="btnCad"
+                                        onclick="setRenderMode('cad')">CAD Blueprint</button>
+                                </div>
+                            </div>
+
+                            <div class="render-viewport img-skeleton" id="renderViewport">
+                                <img id="renderImg" class="blue-tone-img"
+                                    src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=70"
+                                    alt="CVG Electrical Systems Hero Rendering" />
+                                <div class="render-vignette" aria-hidden="true"></div>
+                                <div class="cad-grid-overlay" aria-hidden="true"></div>
+                                <div class="cad-scanline" aria-hidden="true"></div>
+                                <div class="callout-row" id="renderCallouts"></div>
+                                <div class="render-caption-bar">
+                                    <div>
+                                        <strong id="renderTitle">High-Voltage EV Harness Architecture</strong>
+                                        <span id="renderSub">Global Electrical Systems &bull; Power Distribution</span>
+                                    </div>
+                                    <span class="render-spec-badge" id="renderBadge">IP69K Sealed</span>
+                                </div>
+                            </div>
+                        </aside>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carbon-slider-dock" role="tablist" aria-label="CVG Product Portfolio Slider">
+                <div class="container">
+                    <div class="slider-grid">
+                        <button type="button" class="slider-tab active" role="tab" aria-selected="true" id="stab-0"
+                            onclick="goToSlide(0)">
+                            <div class="slider-track">
+                                <div class="slider-progress" id="sprog-0"></div>
+                            </div>
+                            <span class="slider-num">01</span>
+                            <span class="slider-title">Electrical</span>
+                        </button>
+                        <button type="button" class="slider-tab" role="tab" aria-selected="false" id="stab-1"
+                            onclick="goToSlide(1)">
+                            <div class="slider-track">
+                                <div class="slider-progress" id="sprog-1"></div>
+                            </div>
+                            <span class="slider-num">02</span>
+                            <span class="slider-title">Seating and Suspension Systems</span>
+                        </button>
+                        <button type="button" class="slider-tab" role="tab" aria-selected="false" id="stab-2"
+                            onclick="goToSlide(2)">
+                            <div class="slider-track">
+                                <div class="slider-progress" id="sprog-2"></div>
+                            </div>
+                            <span class="slider-num">03</span>
+                            <span class="slider-title">Panel Assemblies</span>
+                        </button>
+                        <button type="button" class="slider-tab" role="tab" aria-selected="false" id="stab-3"
+                            onclick="goToSlide(3)">
+                            <div class="slider-track">
+                                <div class="slider-progress" id="sprog-3"></div>
+                            </div>
+                            <span class="slider-num">04</span>
+                            <span class="slider-title">Plastic Parts and Assemblies</span>
+                        </button>
+                        <button type="button" class="slider-tab" role="tab" aria-selected="false" id="stab-4"
+                            onclick="goToSlide(4)">
+                            <div class="slider-track">
+                                <div class="slider-progress" id="sprog-4"></div>
+                            </div>
+                            <span class="slider-num">05</span>
+                            <span class="slider-title">Vehicle Accessories</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. MARQUEE -->
+        <section class="marquee-band" aria-label="CVG Trusted Heritage Brands">
+            <div class="marquee-track">
+                <span class="brand-pill">Bostrom Seating <span>Since 1935</span></span>
+                <span class="brand-pill">National Seating <span>Since 1936</span></span>
+                <span class="brand-pill">KAB Seating <span>Europe &amp; Global</span></span>
+                <span class="brand-pill">Stratos Seating <span>Australia</span></span>
+                <span class="brand-pill">Sprague Devices <span>Wiper Systems</span></span>
+                <span class="brand-pill">Moto Mirror <span>Vision Safety</span></span>
+                <span class="brand-pill">AdvancTek <span>Structural Molding</span></span>
+                <span class="brand-pill">Bostrom Seating <span>Since 1935</span></span>
+                <span class="brand-pill">National Seating <span>Since 1936</span></span>
+                <span class="brand-pill">KAB Seating <span>Europe &amp; Global</span></span>
+                <span class="brand-pill">Stratos Seating <span>Australia</span></span>
+                <span class="brand-pill">Sprague Devices <span>Wiper Systems</span></span>
+                <span class="brand-pill">Moto Mirror <span>Vision Safety</span></span>
+                <span class="brand-pill">AdvancTek <span>Structural Molding</span></span>
+            </div>
+        </section>
+
+        <!-- 5. DIVISIONS -->
+        <section class="section" id="divisions">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow">Engineered Divisions</span>
+                    <h2>Three Focused Global Segments</h2>
+                    <p>Select any division below to inspect our engineering capabilities, technical standards, and
+                        product photography.</p>
+                </div>
+
+                <div class="division-tabs reveal" role="tablist" aria-label="CVG Operating Divisions">
+                    <button type="button" class="tab-btn" role="tab" aria-selected="true" id="tab-seating"
+                        onclick="selectDivision('seating')">
+                        <span class="tab-num">Division 01</span>
+                        <span class="tab-title">Global Seating</span>
+                    </button>
+                    <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-electrical"
+                        onclick="selectDivision('electrical')">
+                        <span class="tab-num">Division 02</span>
+                        <span class="tab-title">Global Electrical Systems</span>
+                    </button>
+                    <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-trim"
+                        onclick="selectDivision('trim')">
+                        <span class="tab-num">Division 03</span>
+                        <span class="tab-title">Trim &amp; Components</span>
+                    </button>
+                </div>
+
+                <div class="division-panel reveal" id="divisionPanel" role="tabpanel" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <!-- 6. INDUSTRIES -->
+        <section class="markets-section" id="industries">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow">Global Applications</span>
+                    <h2>Industries Moving the World Forward</h2>
+                    <p>Explore how CVG components perform across every demanding commercial and industrial environment.
+                    </p>
+                </div>
+
+                <div class="markets-grid">
+                    <article class="market-card blue-tint-wrap reveal delay-1">
+                        <img class="blue-tone-img" loading="lazy"
+                            src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1000&q=80"
+                            alt="Commercial freight truck on highway" />
+                        <div class="market-info">
+                            <span class="market-tag">Class 5–8 Fleets</span>
+                            <h3>Commercial Trucking</h3>
+                            <p>Ergonomic air-ride seating, cab interiors, mirrors, and wire harnesses built for
+                                million-mile reliability.</p>
+                        </div>
+                    </article>
+
+                    <article class="market-card blue-tint-wrap reveal delay-2">
+                        <img class="blue-tone-img" loading="lazy"
+                            src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=1000&q=80"
+                            alt="Vehicle seat and steering wheel ergonomics" />
+                        <div class="market-info">
+                            <span class="market-tag">Ergonomics</span>
+                            <h3>Operator &amp; Fleet Seating</h3>
+                            <p>Vibration-dampening National, Bostrom, KAB &amp; Stratos suspensions engineered for
+                                all-day comfort.</p>
+                        </div>
+                    </article>
+
+                    <article class="market-card blue-tint-wrap reveal delay-3">
+                        <img class="blue-tone-img" loading="lazy"
+                            src="https://images.unsplash.com/photo-1555543451-eeaff357e0f3?auto=format&fit=crop&w=1000&q=80"
+                            alt="Circuit board and electronic wiring architecture" />
+                        <div class="market-info">
+                            <span class="market-tag">Next Generation</span>
+                            <h3>Electric &amp; Autonomous</h3>
+                            <p>High-voltage wiring architectures and power distribution units powering zero-emission
+                                fleets.</p>
+                        </div>
+                    </article>
+
+                    <article class="market-card blue-tint-wrap reveal delay-4">
+                        <img class="blue-tone-img" loading="lazy"
+                            src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1000&q=80"
+                            alt="Illuminated cab interior panel" />
+                        <div class="market-info">
+                            <span class="market-tag">Integrated Cab</span>
+                            <h3>Smart Cab Systems</h3>
+                            <p>Precision molded panels, instrument consoles, and vision safety assemblies across 5
+                                continents.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. HERITAGE -->
+        <section class="timeline-section" id="heritage">
+            <div class="container">
+                <div class="timeline-layout">
+                    <div class="heritage-photo-stack blue-tint-wrap reveal">
+                        <img class="blue-tone-img" loading="lazy"
+                            src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1200&q=80"
+                            alt="Heavy-duty truck representing automotive heritage" />
+                        <div class="heritage-caption">
+                            <strong style="color: #7DD3FC;">Nearly 90 Years of Permanence:</strong> From 1935 seating
+                            pioneers to a publicly traded global Tier-1 partner on the NASDAQ.
+                        </div>
+                    </div>
+
+                    <div class="reveal delay-1">
+                        <span class="eyebrow">Proven Over Generations</span>
+                        <h2
+                            style="font-family: var(--font-serif); font-size: clamp(1.65rem, 2.4vw, 2.15rem); font-weight: 600; margin: 0 0 18px;">
+                            Heritage That Earns Long-Term Trust</h2>
+                        <div class="timeline-steps">
+                            <div class="step-card">
+                                <div class="step-year">November 12, 2026</div>
+                                <p>CVG Announces Inducement Grants Under Nasdaq Listing Rule 5635(c)(4)</p>
+                            </div>
+                            <div class="step-card">
+                                <div class="step-year">November 2, 2026</div>
+                                <p>CVG Reports Third Quarter 2026 Results and Announces CEO Succession Plan</p>
+                            </div>
+                            <div class="step-card">
+                                <div class="step-year">October 20, 2026</div>
+                                <p>CVG Announces Third Quarter 2026 Earnings Call</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CORE VALUES -->
+        <section class="values-section" id="values">
+            <div class="container">
+                <div class="values-layout">
+                    <div class="values-intro reveal">
+                        <span class="eyebrow">Our Core Values</span>
+                        <h2>Winning the Right Way</h2>
+                        <p>Commercial Vehicle Group is united by common values and a shared commitment to the highest
+                            ethical standards and winning the right way. Our greatest assets are our people and our
+                            reputation, and they go hand in hand in being instrumental to our success. Our more than
+                            7,500 global employees strive to model these values every day. Winning the right way helps
+                            us attract the best people, gain our customers’ trust, and increase our value to
+                            shareholders.</p>
+                    </div>
+                    <div class="values-cards">
+                        <div class="value-card reveal delay-1">
+                            <span class="value-icon" aria-hidden="true">&#9733;</span>
+                            <div>
+                                <h3>Attract the Best People</h3>
+                                <p>Our people are our greatest asset, modeling our values every day.</p>
+                            </div>
+                        </div>
+                        <div class="value-card reveal delay-2">
+                            <span class="value-icon" aria-hidden="true">&#10003;</span>
+                            <div>
+                                <h3>Gain Our Customers’ Trust</h3>
+                                <p>The highest ethical standards protect the reputation customers rely on.</p>
+                            </div>
+                        </div>
+                        <div class="value-card reveal delay-3">
+                            <span class="value-icon" aria-hidden="true">&#9650;</span>
+                            <div>
+                                <h3>Increase Shareholder Value</h3>
+                                <p>Winning the right way builds lasting value for those who invest in us.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- MEMBERSHIPS SECTION -->
+        <section class="memberships-section" id="memberships" aria-labelledby="membershipsHeading">
+            <div class="container">
+                <div class="memberships-layout">
+                    <div class="memberships-copy reveal">
+                        <span class="eyebrow">Industry Connections</span>
+                        <h2 id="membershipsHeading">Memberships</h2>
+                        <p>
+                            We value collaboration and engagement with the wider manufacturing community.
+                            Industry connections help encourage knowledge sharing, professional development,
+                            and a stronger, more connected industry.
+                        </p>
+                    </div>
+
+                    <div class="memberships-grid">
+                        <figure class="membership-visual reveal delay-1">
+                            <img src="https://cvgrp.com/wp-content/uploads/2021/05/WIm-1024x576.png"
+                                alt="CVG first industry membership visual" loading="lazy">
+                            <figcaption class="membership-caption">
+                                <span>Industry Membership 01</span>
+                                <span>Collaboration · Community · Progress</span>
+                            </figcaption>
+                        </figure>
+
+                        <figure class="membership-visual reveal delay-2">
+                            <img src="https://cvgrp.com/wp-content/uploads/2021/05/WIm-1024x576.png"
+                                alt="CVG second industry membership visual" loading="lazy">
+                            <figcaption class="membership-caption">
+                                <span>Industry Membership 02</span>
+                                <span>Collaboration · Community · Progress</span>
+                            </figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. CONTACT -->
+        <section class="contact-section" id="contact">
+            <div class="container">
+                <div class="contact-box reveal">
+                    <div>
+                        <span class="eyebrow" style="color: var(--blue-primary);">Personal Assistance</span>
+                        <h2
+                            style="font-family: var(--font-serif); font-size: 1.65rem; font-weight: 600; color: var(--bg-midnight); margin: 0 0 10px;">
+                            Speak Directly With Our Team</h2>
+                        <p style="color: var(--text-secondary); font-size: 0.92rem; margin: 0 0 12px;">
+                            Important decisions deserve a direct human conversation. Call our corporate headquarters or
+                            request a personal callback within one business day.
+                        </p>
+                        <div class="contact-detail">
+                            <strong style="color: var(--bg-navy); display: block;">Global Headquarters</strong>
+                            7800 Walton Parkway, New Albany, Ohio 43054, USA<br />
+                            Phone: <a href="tel:+16142895360" style="color: var(--blue-primary); font-weight: 600;">+1
+                                (614) 289-5360</a>
+                        </div>
+                        <div class="contact-detail">
+                            <strong style="color: var(--bg-navy); display: block;">India Operations</strong>
+                            Chakan, Pune &amp; Dharwad, Karnataka, India<br />
+                            Email: <strong>mkt.india@cvgrp.com</strong> &bull; Phone: <strong>+91 91300 34672</strong>
+                        </div>
+                    </div>
+
+                    <form onsubmit="handleFormSubmit(event)" aria-label="Callback Request Form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="fullName">Full Name *</label>
+                                <input type="text" id="fullName" name="fullName" autocomplete="name" required
+                                    placeholder="e.g., Robert Henderson" />
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Telephone *</label>
+                                <input type="tel" id="phone" name="phone" autocomplete="tel" required
+                                    placeholder="(614) 555-0192" />
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" autocomplete="email" required
+                                    placeholder="name@company.com" />
+                            </div>
+                            <div class="form-group">
+                                <label for="topic">Department</label>
+                                <select id="topic" name="topic">
+                                    <option>OEM Engineering &amp; Sourcing</option>
+                                    <option>Seating &amp; Aftermarket Distributor</option>
+                                    <option>Investor Relations (NASDAQ: CVGI)</option>
+                                    <option>Corporate Headquarters</option>
+                                </select>
+                            </div>
+                            <div class="form-group full">
+                                <label for="message">How Can We Help?</label>
+                                <textarea id="message" name="message" rows="3"
+                                    placeholder="Share a brief note about your platform, seating requirement, or investor question..."></textarea>
+                            </div>
+                            <div class="form-group full">
+                                <button type="submit" class="btn btn-primary" style="width: 100%;">Request Personal
+                                    Callback &rarr;</button>
+                            </div>
+                        </div>
+                        <div class="form-status" id="formStatus" role="status">
+                            Thank you. A CVG specialist will reach out to you within one business day.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 9. FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#top" class="brand-logo" aria-label="Commercial Vehicle Group home">
+                        <img src="cvglogofooter.webp" alt="Commercial Vehicle Group Logo" class="logo-img">
+                    </a>
+                    <p style="margin: 0; font-size: 0.82rem; line-height: 1.6;">Engineered seating systems, electrical
+                        harnesses, and cab trim assemblies built for global commercial, industrial, and electric
+                        vehicles.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Operating Divisions</h4>
+                    <ul>
+                        <li><a href="#divisions" onclick="selectDivision('seating')">Global Seating</a></li>
+                        <li><a href="#divisions" onclick="selectDivision('electrical')">Global Electrical Systems</a>
+                        </li>
+                        <li><a href="#divisions" onclick="selectDivision('trim')">Trim &amp; Components</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="#divisions">About Us</a></li>
+                        <li><a href="#industries">Products</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Direct Numbers</h4>
+                    <ul>
+                        <li><a href="tel:+16142895360">US HQ: +1 (614) 289-5360</a></li>
+                        <li><a href="tel:+919130034672">India: +91 91300 34672</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 Commercial Vehicle Group, Inc. Sapphire Blue Redesign Concept.</span>
+                <a href="#top" class="back-top-btn">&uarr; Back to Top</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* ---- Image safety net: if a photo fails, try a backup once, else fall back to the blue gradient ---- */
+        const BACKUP_IMAGES = [
+            "https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1400&q=80",
+            "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1400&q=80",
+            "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80"
+        ];
+        document.addEventListener('error', function (e) {
+            const img = e.target;
+            if (!img || img.tagName !== 'IMG') return;
+            const tries = parseInt(img.dataset.tries || '0', 10);
+            if (tries < BACKUP_IMAGES.length) {
+                img.dataset.tries = tries + 1;
+                img.src = BACKUP_IMAGES[(tries + Math.floor(Math.random() * 3)) % BACKUP_IMAGES.length];
+            } else {
+                img.style.opacity = '0'; /* parent gradient shows through */
+            }
+        }, true);
+
+        /* ---- Hero slider ---- */
+        const heroSlides = [
+            {
+                eyebrow: "01 / Electrical Systems &bull; Global OEM Ready",
+                headline: "High- &amp; Low-Voltage Electrical Systems Built to Endure.",
+                lead: "Complete high-voltage EV harnesses, sealed power distribution centers, and virtual wiring boards engineered for next-generation commercial, autonomous, and heavy-duty fleets.",
+                title: "High-Voltage EV Harness Architecture",
+                sub: "Global Electrical Systems &bull; Power Distribution",
+                badge: "IP69K Sealed",
+                img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80",
+                alt: "Circuit board and electronic wiring architecture",
+                callouts: ["● 800V EV Busbar", "● Ultrasonic Welding", "● Virtual Routing"]
+            },
+            {
+                eyebrow: "02 / Seating &amp; Suspension Systems &bull; Since 1935",
+                headline: "Ergonomic Seating &amp; Air Suspension Built for Long Hauls.",
+                lead: "Trusted by Class 8 truck, construction, and agricultural operators worldwide—combining National Seating, Bostrom, KAB, and Stratos lumbar protection and ride isolation.",
+                title: "Series-8 Air Suspension Seat",
+                sub: "National Seating &amp; Bostrom &bull; Class 8 Ergonomics",
+                badge: "98% Isolation",
+                img: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=1600&q=80",
+                alt: "Ergonomic operator seating",
+                callouts: ["● BackCycler® Lumbar", "● Air-Suspension Core", "● ISO 7096 Tested"]
+            },
+            {
+                eyebrow: "03 / Panel Assemblies &bull; Precision Integration",
+                headline: "Integrated Instrument &amp; Cab Panel Assemblies.",
+                lead: "Custom-engineered dashboards, switch modules, and digital cockpit sub-assemblies delivered line-sequenced directly to major global OEM assembly plants.",
+                title: "Digital Cockpit &amp; Instrument Panel",
+                sub: "Integrated Cab Controls &bull; Line-Sequenced",
+                badge: "",
+                img: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1600&q=80",
+                alt: "Vehicle instrument panel and cockpit",
+                callouts: ["● Modular Dash Core", "● Backlit Switch Gear", "● Zero-Defect Fit"]
+            },
+            {
+                eyebrow: "04 / Plastic Parts &amp; Assemblies &bull; AdvancTek",
+                headline: "Structural Molded Plastics &amp; Acoustic Interior Trim.",
+                lead: "Advanced injection molding, thermoforming, and Reaction Injection Molding (RIM) solutions reducing cab weight while improving thermal and acoustic insulation.",
+                title: "AdvancTek Molded Interior Trim",
+                sub: "Injection, Thermoforming &amp; RIM Molding",
+                badge: "Lightweight",
+                img: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1600&q=80",
+                alt: "Molded vehicle interior components",
+                callouts: ["● Acoustic Dampening", "● Structural RIM", "● Custom Tooling"]
+            },
+            {
+                eyebrow: "05 / Vehicle Accessories &bull; Sprague &amp; Moto Mirror",
+                headline: "All-Weather Vision, Mirrors &amp; Cab Accessories.",
+                lead: "Heavy-duty Sprague wiper systems, motorized heated Moto Mirror assemblies, and rugged safety accessories engineered for extreme visibility in every climate.",
+                title: "Moto Mirror &amp; Sprague Vision Systems",
+                sub: "Heated Motorized Mirrors &amp; Heavy-Duty Wipers",
+                badge: "All-Weather",
+                img: "https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1600&q=80",
+                alt: "Heavy-duty truck exterior and mirrors",
+                callouts: ["● Heated Optics", "● Heavy-Duty Wipers", "● Fleet Safety"]
+            }
+        ];
+
+        const SLIDE_DURATION = 5500;
+        let currentSlide = 0;
+        let slideProgress = 0;
+        let lastTick = performance.now();
+        let isPaused = false;
+
+        function applySlideUI(idx) {
+            const s = heroSlides[idx];
+            const bgImg = document.getElementById('heroBgImg');
+            const rImg = document.getElementById('renderImg');
+
+            bgImg.style.opacity = '0.35';
+            rImg.style.opacity = '0.25';
+
+            setTimeout(() => {
+                bgImg.dataset.tries = 0; rImg.dataset.tries = 0;
+                bgImg.style.opacity = '1'; rImg.style.opacity = '1';
+                bgImg.src = s.img; bgImg.alt = s.alt;
+                rImg.src = s.img; rImg.alt = s.alt;
+
+                document.getElementById('heroEyebrow').innerHTML = s.eyebrow;
+                document.getElementById('heroHeadline').innerHTML = s.headline;
+                document.getElementById('heroLead').innerHTML = s.lead;
+                document.getElementById('renderTitle').innerHTML = s.title;
+                document.getElementById('renderSub').innerHTML = s.sub;
+                document.getElementById('renderBadge').textContent = s.badge || '';
+                document.getElementById('renderCallouts').innerHTML =
+                    s.callouts.map(c => `<span class="callout-chip">${c}</span>`).join('');
+            }, 170);
+
+            heroSlides.forEach((_, i) => {
+                const tab = document.getElementById('stab-' + i);
+                const prog = document.getElementById('sprog-' + i);
+                const active = i === idx;
+                tab.classList.toggle('active', active);
+                tab.setAttribute('aria-selected', active ? 'true' : 'false');
+                prog.style.width = active && document.body.classList.contains('calm-motion') ? '100%' : '0%';
+            });
+        }
+
+        function goToSlide(idx) {
+            currentSlide = idx;
+            slideProgress = 0;
+            lastTick = performance.now();
+            applySlideUI(idx);
+        }
+
+        function tickSlider(now) {
+            const dt = now - lastTick;
+            lastTick = now;
+            if (!isPaused && !document.body.classList.contains('calm-motion')) {
+                slideProgress += dt;
+                const pct = Math.min(100, (slideProgress / SLIDE_DURATION) * 100);
+                const activeBar = document.getElementById('sprog-' + currentSlide);
+                if (activeBar) activeBar.style.width = pct + '%';
+                if (slideProgress >= SLIDE_DURATION) goToSlide((currentSlide + 1) % heroSlides.length);
+            }
+            requestAnimationFrame(tickSlider);
+        }
+
+        function pauseSlider() { isPaused = true; }
+        function resumeSlider() { isPaused = false; lastTick = performance.now(); }
+
+        /* populate first slide's callouts, then start */
+        document.getElementById('renderCallouts').innerHTML =
+            heroSlides[0].callouts.map(c => `<span class="callout-chip">${c}</span>`).join('');
+        requestAnimationFrame(tickSlider);
+
+        function setRenderMode(mode) {
+            const vp = document.getElementById('renderViewport');
+            const btnStudio = document.getElementById('btnStudio');
+            const btnCad = document.getElementById('btnCad');
+            if (mode === 'cad') {
+                vp.classList.add('cad-mode'); btnCad.classList.add('active'); btnStudio.classList.remove('active');
+            } else {
+                vp.classList.remove('cad-mode'); btnStudio.classList.add('active'); btnCad.classList.remove('active');
+            }
+        }
+
+        /* 3D tilt on rendering stage */
+        const renderStage = document.getElementById('heroRenderStage');
+        renderStage.addEventListener('mousemove', (e) => {
+            if (document.body.classList.contains('calm-motion')) return;
+            const rect = renderStage.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            renderStage.style.transform = `perspective(1000px) rotateY(${x * 6}deg) rotateX(${-y * 5}deg)`;
+        });
+        renderStage.addEventListener('mouseleave', () => {
+            renderStage.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg)';
+        });
+
+        /* ---- Divisions ---- */
+        const divisionData = {
+            seating: {
+                title: "Global Seating Systems",
+                desc: "Crafted for all-day operator well-being and lumbar protection. Our National Seating, Bostrom, KAB, and Stratos brands lead the world in air and mechanical suspension technology.",
+                points: ["National Seating & Bostrom (USA)", "KAB Seating (Europe & Global)", "Stratos Seating (Australia)", "BackCycler Lumbar Ergonomics", "Heavy-Duty Air Suspensions", "OEM & Aftermarket Support"],
+                metrics: [{ label: "Ergonomic Vibration Isolation", val: "98%" }, { label: "Global OEM & Fleet Adoption", val: "94%" }],
+                img: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=1400&q=80",
+                alt: "Operator seating craftsmanship",
+                caption: "Bostrom & National Seating — Precision Ergonomics & Suspension Comfort"
+            },
+            electrical: {
+                title: "Global Electrical Systems",
+                desc: "Complete high-voltage electric vehicle wiring architectures, low-voltage harnesses, and rugged power distribution centers designed with virtual routing precision.",
+                points: ["High-Voltage EV Harnesses", "Low-Voltage Wire Assemblies", "Power Distribution Boxes", "Digital Virtual Wiring Boards", "Ultrasonic Welding & Braiding", "Global Pre-Launch Support"],
+                metrics: [{ label: "EV & High-Voltage Readiness", val: "96%" }, { label: "Quality & Durability Testing", val: "99%" }],
+                img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80",
+                alt: "Circuit board and electronic wiring components",
+                caption: "High- & Low-Voltage EV Power Distribution & Harness Engineering"
+            },
+            trim: {
+                title: "Trim Systems & Components",
+                desc: "From AdvancTek structural molded interiors to Sprague heavy-duty wiper assemblies and heated Moto Mirror safety systems, CVG outfits the modern vehicle cab.",
+                points: ["AdvancTek Injection Molding", "Dashboards, Consoles & Trim", "Sprague Heavy-Duty Wipers", "Moto Mirror Heated Vision", "Thermoforming & Acoustic Pads", "Integrated Cab Sub-Assemblies"],
+                metrics: [{ label: "Cab Acoustic & Trim Fit", val: "95%" }, { label: "All-Weather Vision Safety", val: "97%" }],
+                img: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1400&q=80",
+                alt: "Vehicle interior controls",
+                caption: "AdvancTek, Sprague & Moto Mirror — Integrated Cab Interior Excellence"
+            }
+        };
+
+        function selectDivision(key) {
+            const d = divisionData[key];
+            if (!d) return;
+            document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', 'false'));
+            document.getElementById('tab-' + key).setAttribute('aria-selected', 'true');
+
+            const panel = document.getElementById('divisionPanel');
+            panel.style.opacity = '0.3';
+
+            setTimeout(() => {
+                panel.innerHTML = `
+          <div class="panel-content">
+            <h3>${d.title}</h3>
+            <p>${d.desc}</p>
+            <ul class="feature-checklist">
+              ${d.points.map(pt => `<li><span class="check-icon">&#10003;</span><span>${pt}</span></li>`).join('')}
+            </ul>
+            <div class="meter-box">
+              ${d.metrics.map(m => `
+                <div class="meter-row">
+                  <div class="meter-label"><span>${m.label}</span><span>${m.val}</span></div>
+                  <div class="meter-track"><div class="meter-fill" data-width="${m.val}"></div></div>
+                </div>`).join('')}
+            </div>
+            <a href="#contact" class="btn btn-primary" style="align-self: flex-start;">Request Technical Specs &rarr;</a>
+          </div>
+          <div class="panel-photo blue-tint-wrap img-skeleton">
+            <img class="blue-tone-img" src="${d.img}" alt="${d.alt}" />
+            <div class="photo-badge">${d.caption}</div>
+          </div>`;
+                panel.style.opacity = '1';
+                requestAnimationFrame(() => {
+                    setTimeout(() => {
+                        panel.querySelectorAll('.meter-fill').forEach(bar => { bar.style.width = bar.dataset.width; });
+                    }, 60);
+                });
+            }, 150);
+        }
+        selectDivision('seating');
+
+        /* ---- Reveal + counters ---- */
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        const countObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                const target = parseInt(el.dataset.target, 10);
+                let current = 0;
+                const step = Math.max(1, Math.ceil(target / 35));
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) { el.textContent = target.toLocaleString(); clearInterval(timer); }
+                    else { el.textContent = current.toLocaleString(); }
+                }, 28);
+                countObserver.unobserve(el);
+            });
+        }, { threshold: 0.4 });
+        document.querySelectorAll('.count-up').forEach(el => countObserver.observe(el));
+
+        /* ---- Scroll progress + header shadow ---- */
+        window.addEventListener('scroll', () => {
+            const h = document.documentElement;
+            const scrollableHeight = h.scrollHeight - h.clientHeight;
+            const pct = scrollableHeight > 0 ? (h.scrollTop / scrollableHeight) * 100 : 0;
+            document.getElementById('scrollProgress').style.width = Math.min(100, Math.max(0, pct)) + '%';
+            document.getElementById('mainHeader').classList.toggle('scrolled', h.scrollTop > 20);
+        }, { passive: true });
+
+        /* ---- Comfort controls (kept for when the bar is re-enabled) ---- */
+        function setTextSize(sizeClass, btnEl) {
+            document.body.classList.remove('text-lg', 'text-xl');
+            if (sizeClass !== 'normal') document.body.classList.add(sizeClass);
+            document.querySelectorAll('.comfort-controls .comfort-btn:not(#contrastBtn):not(#motionBtn)').forEach(b => b.classList.remove('active'));
+            btnEl.classList.add('active');
+        }
+        function toggleContrast(btnEl) { document.body.classList.toggle('high-contrast'); btnEl.classList.toggle('active'); }
+        function toggleMotion(btnEl) {
+            document.body.classList.toggle('calm-motion'); btnEl.classList.toggle('active');
+            if (document.body.classList.contains('calm-motion')) document.getElementById('sprog-' + currentSlide).style.width = '100%';
+        }
+        function toggleMobileMenu(forceClose = false) {
+            const navMenu = document.getElementById('navMenu');
+            const menuButton = document.getElementById('mobileMenuBtn');
+            if (!navMenu || !menuButton) return;
+
+            const isOpen = forceClose ? false : !navMenu.classList.contains('open');
+            navMenu.classList.toggle('open', isOpen);
+            menuButton.setAttribute('aria-expanded', String(isOpen));
+            menuButton.textContent = isOpen ? 'Close' : 'Menu';
+        }
+
+        // Close the mobile navigation after a destination is selected.
+        document.querySelectorAll('#navMenu a').forEach(link => {
+            link.addEventListener('click', () => toggleMobileMenu(true));
+        });
+
+        // Reset the menu when returning to the desktop layout.
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 1024) toggleMobileMenu(true);
+        });
+        function handleFormSubmit(e) {
+            e.preventDefault();
+
+            const status = document.getElementById('formStatus');
+            status.textContent = 'The enquiry form is not connected to an email service yet. Your information has not been sent. Please contact our team using the details provided.';
+            status.style.display = 'block';
+            status.style.background = '#FEF3C7';
+            status.style.borderColor = '#D97706';
+            status.style.color = '#92400E';
+        }
+    </script>
+</body>
+
+</html>
